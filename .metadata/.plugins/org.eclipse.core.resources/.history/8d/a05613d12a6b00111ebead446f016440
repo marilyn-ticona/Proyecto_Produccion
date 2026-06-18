@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mantenimiento de Producción</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
+</head>
+<body>
+<div class="container-fluid mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">Mantenimiento de Producción</h3>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-info" th:text="${mensaje}"></div>
+            <button id="btnNuevo" class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#modalProduccion">
+                <i class="bi bi-plus-circle"></i> Nuevo Registro
+            </button>
+            <table id="tablaProduccion" class="table table-bordered table-hover table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Obrero</th>
+                        <th>Línea</th>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Turno</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="c : ${listaProduccion}">
+                        <td th:text="${c.idControlProd}"></td>
+                        <td th:text="${c.obrero.nombre}"></td>
+                        <td th:text="${c.linea.nombre}"></td>
+                        <td th:text="${c.producto.nombre}"></td>
+                        <td th:text="${c.cantidadProducida}"></td>
+                        <td th:text="${c.turno}"></td>
+                        <td>
+                            <button class="btn btn-warning btn-sm btnEditar" th:data-id="${c.idControlProd}">
+                                <i class="bi bi-pencil-square"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm btnEliminar" th:data-id="${c.idControlProd}">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalProduccion" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form id="frmProduccion" th:action="@{/gestioncontrolproduccion/registrar}" th:object="${control}" method="post">
+                <input type="hidden" id="idControlProd" th:field="*{idControlProd}">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tituloModal">Registrar Producción</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label>Obrero</label>
+                            <select id="idObrero" class="form-select" th:field="*{obrero.idObrero}">
+                                <option value="0">Seleccione</option>
+                                <option th:each="o : ${obreros}" th:value="${o.idObrero}" th:text="${o.nombre}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label>Línea</label>
+                            <select id="idLinea" class="form-select" th:field="*{linea.idLinea}">
+                                <option value="0">Seleccione</option>
+                                <option th:each="l : ${lineas}" th:value="${l.idLinea}" th:text="${l.nombre}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label>Producto</label>
+                            <select id="idProducto" class="form-select" th:field="*{producto.idProducto}">
+                                <option value="0">Seleccione</option>
+                                <option th:each="p : ${productos}" th:value="${p.idProducto}" th:text="${p.nombre}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label>Cant. Prod.</label>
+                            <input id="cantidadProducida" type="number" class="form-control" th:field="*{cantidadProducida}">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label>Cant. Perdida</label>
+                            <input id="cantidadPerdida" type="number" class="form-control" th:field="*{cantidadPerdida}">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label>Turno</label>
+                            <select id="turno" class="form-select" th:field="*{turno}">
+                                <option value="Mañana">Mañana</option>
+                                <option value="Tarde">Tarde</option>
+                                <option value="Noche">Noche</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label>Fecha</label>
+                            <input id="fecha" type="date" class="form-control" th:field="*{fecha}">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('#tablaProduccion').DataTable({ language: { url: 'https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-ES.json' } });
+
+        $(document).on("click", ".btnEditar", function() {
+            let id = $(this).data("id");
+            $("#tituloModal").text("Editar Producción");
+            $("#frmProduccion").attr("action", "/gestioncontrolproduccion/actualizar");
+            $.get("/gestioncontrolproduccion/buscar/" + id, function(data) {
+                $("#idControlProd").val(data.idControlProd);
+                $("#idObrero").val(data.obrero.idObrero);
+                $("#idLinea").val(data.linea.idLinea);
+                $("#idProducto").val(data.producto.idProducto);
+                $("#cantidadProducida").val(data.cantidadProducida);
+                $("#cantidadPerdida").val(data.cantidadPerdida);
+                $("#turno").val(data.turno);
+                $("#fecha").val(data.fecha);
+                $("#modalProduccion").modal("show");
+            });
+        });
+
+        $("#btnNuevo").click(function() {
+            $("#tituloModal").text("Registrar Producción");
+            $("#frmProduccion").attr("action", "/gestioncontrolproduccion/registrar");
+            $("#frmProduccion")[0].reset();
+            $("#idControlProd").val(0);
+        });
+
+        $(document).on("click", ".btnEliminar", function() {
+            let id = $(this).data("id");
+            if(confirm("¿Seguro que deseas eliminar este registro?")) {
+                window.location = "/gestioncontrolproduccion/eliminar/" + id;
+            }
+        });
+    });
+</script>
+</body>
+</html>
+                     

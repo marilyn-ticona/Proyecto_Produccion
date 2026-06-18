@@ -1,0 +1,53 @@
+package com.ladrillera.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import com.ladrillera.entity.ControlProduccion;
+import com.ladrillera.entity.Linea;
+import com.ladrillera.entity.Obrero;
+import com.ladrillera.entity.Producto;
+import com.ladrillera.service.ControlProduccionService;
+import com.ladrillera.service.LineaService;
+import com.ladrillera.service.ObreroService;
+import com.ladrillera.service.ProductoService;
+
+
+@Controller
+@RequestMapping("/gestioncontrolproduccion")
+public class ControlProduccionController {
+
+	@Autowired
+    private ControlProduccionService cpService;
+    
+    @Autowired private ObreroService obreroService;
+    @Autowired private LineaService lineaService;
+    @Autowired private ProductoService productoService;
+
+    @GetMapping("/lista")
+    
+    public String listar(Model model) {
+    	
+    	model.addAttribute("mensaje", "Bienvenido al módulo de Producción");
+    	model.addAttribute("ControlProduccion", cpService.listar());
+        
+    	model.addAttribute("obreros", obreroService.listar());
+        model.addAttribute("lineas", lineaService.listar());
+        model.addAttribute("productos", productoService.listar());
+        
+        ControlProduccion cp = new ControlProduccion();
+        cp.setObrero(new Obrero());
+        cp.setLinea(new Linea());
+        cp.setProducto(new Producto());
+        model.addAttribute("control", cp);
+        
+        return "ControlProduccion/mantProduccion"; 
+    }
+    
+
+  
+	
+}

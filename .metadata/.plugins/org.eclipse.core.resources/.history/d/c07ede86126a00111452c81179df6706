@@ -1,0 +1,5 @@
+package com.ladrillera.entity;
+
+public class Almacen {
+
+}

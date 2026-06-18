@@ -1,0 +1,21 @@
+package com.ladrillera.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import com.ladrillera.entity.Obrero;
+import com.ladrillera.repository.ObreroRepository;
+
+
+
+public class ObreroServiceImpl implements ObreroService {
+
+	 @Autowired
+	    private ObreroRepository repoObrero;
+
+	    @Override
+	    public List<Obrero> listar() {
+	        return repoObrero.findAll();
+	    }
+}

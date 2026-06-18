@@ -1,0 +1,5 @@
+package com.ladrillera.repository;
+
+public interface ObreroRepository {
+
+}

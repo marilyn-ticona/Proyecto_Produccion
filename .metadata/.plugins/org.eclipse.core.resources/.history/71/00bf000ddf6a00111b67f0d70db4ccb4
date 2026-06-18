@@ -1,0 +1,20 @@
+package com.ladrillera;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import com.ladrillera.repository.ControlProduccionRepository;
+
+@SpringBootApplication
+public class LadrilleraSpringBootApplication {
+
+	
+	@Autowired
+	private ControlProduccionRepository repoControlProduccion;
+	
+	public static void main(String[] args) {
+		SpringApplication.run(LadrilleraSpringBootApplication.class, args);
+	}
+
+}

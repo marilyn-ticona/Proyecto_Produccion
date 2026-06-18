@@ -1,0 +1,136 @@
+package com.ladrillera.entity;
+
+import java.time.LocalDate;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "ControlProd")
+public class ControlProduccion {
+	
+	@Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer idControlProd;
+
+    @ManyToOne
+    @JoinColumn(name = "idObrero")
+    private Obrero obrero;
+
+    @ManyToOne
+    @JoinColumn(name = "idLinea")
+    private Linea linea;
+
+    @ManyToOne
+    @JoinColumn(name = "idProducto")
+    private Producto producto;
+
+    private String turno;
+    private LocalDate fecha;
+    private Integer cantidadProducida;
+    private Integer cantidadPerdida;
+    private String estado;
+    
+    
+	public ControlProduccion() {
+		super();
+	}
+
+
+	public Integer getIdControlProd() {
+		return idControlProd;
+	}
+
+
+	public void setIdControlProd(Integer idControlProd) {
+		this.idControlProd = idControlProd;
+	}
+
+
+	public Obrero getObrero() {
+		return obrero;
+	}
+
+
+	public void setObrero(Obrero obrero) {
+		this.obrero = obrero;
+	}
+
+
+	public Linea getLinea() {
+		return linea;
+	}
+
+
+	public void setLinea(Linea linea) {
+		this.linea = linea;
+	}
+
+
+	public Producto getProducto() {
+		return producto;
+	}
+
+
+	public void setProducto(Producto producto) {
+		this.producto = producto;
+	}
+
+
+	public String getTurno() {
+		return turno;
+	}
+
+
+	public void setTurno(String turno) {
+		this.turno = turno;
+	}
+
+
+	public LocalDate getFecha() {
+		return fecha;
+	}
+
+
+	public void setFecha(LocalDate fecha) {
+		this.fecha = fecha;
+	}
+
+
+	public Integer getCantidadProducida() {
+		return cantidadProducida;
+	}
+
+
+	public void setCantidadProducida(Integer cantidadProducida) {
+		this.cantidadProducida = cantidadProducida;
+	}
+
+
+	public Integer getCantidadPerdida() {
+		return cantidadPerdida;
+	}
+
+
+	public void setCantidadPerdida(Integer cantidadPerdida) {
+		this.cantidadPerdida = cantidadPerdida;
+	}
+
+
+	public String getEstado() {
+		return estado;
+	}
+
+
+	public void setEstado(String estado) {
+		this.estado = estado;
+	}
+	
+    
+    
+}

@@ -1,0 +1,37 @@
+package com.ladrillera;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import com.ladrillera.service.ControlProduccionService;
+
+@SpringBootApplication
+public class LadrilleraSpringBootApplication implements CommandLineRunner {
+
+    @Autowired
+    private ControlProduccionService cpService;
+
+    public static void main(String[] args) {
+        SpringApplication.run(LadrilleraSpringBootApplication.class, args);
+    }
+
+    @Override
+    public void run(String... args) throws Exception {
+        System.out.println("=========================================");
+        System.out.println("LISTADO DE CONTROLES DE PRODUCCIÓN (TEST)");
+        System.out.println("=========================================");
+        
+        // Usando los nombres de métodos que aparecieron en tu IDE
+        cpService.listar().forEach(cp -> {
+            System.out.println(
+                "ID: " + cp.getIdControlProd() + 
+                " | Producido: " + cp.getCantidadProducida() + 
+                " | Perdida: " + cp.getCantidadPerdida() +
+                " | Línea ID: " + (cp.getLinea() != null ? cp.getLinea().getIdLinea() : "N/A")
+            );
+        });
+        
+        System.out.println("=========================================");
+    }
+}
